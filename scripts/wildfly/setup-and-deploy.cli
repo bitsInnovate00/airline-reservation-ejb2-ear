@@ -1,0 +1,18 @@
+# Run with: jboss-cli.bat --connect --file=scripts/wildfly/setup-and-deploy.cli
+
+# 1) Create JDBC datasource (idempotent)
+if (outcome == success) of /subsystem=datasources/data-source=AirlineDS:read-resource
+    /subsystem=datasources/data-source=AirlineDS:remove
+end-if
+
+/subsystem=datasources/data-source=AirlineDS:add(jndi-name=java:/jdbc/AirlineDS,driver-name=h2,connection-url=jdbc:h2:file:${jboss.server.data.dir}/airline,user-name=sa,password=sa,use-java-context=true,enabled=true,min-pool-size=5,max-pool-size=20,validate-on-match=true,background-validation=false)
+
+# 2) Ensure JMS queue exists for MDB and publisher lookup
+if (outcome == success) of /subsystem=messaging-activemq/server=default/jms-queue=ReservationNotificationQueue:read-resource
+    /subsystem=messaging-activemq/server=default/jms-queue=ReservationNotificationQueue:remove
+end-if
+
+/subsystem=messaging-activemq/server=default/jms-queue=ReservationNotificationQueue:add(entries=[java:/jms/queue/ReservationNotificationQueue,queue/ReservationNotificationQueue],durable=true)
+
+# 3) Deploy EAR from workspace path (expects to run from repo root)
+deploy airline-ear/target/airline-ear-1.0.0-SNAPSHOT.ear --force

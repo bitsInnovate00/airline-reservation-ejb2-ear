@@ -1,0 +1,4 @@
+if (outcome == success) of /subsystem=messaging-activemq/server=default/jms-queue=ReservationNotificationQueue:read-resource
+  /subsystem=messaging-activemq/server=default/jms-queue=ReservationNotificationQueue:remove
+end-if
+/subsystem=messaging-activemq/server=default/jms-queue=ReservationNotificationQueue:add(entries=[java:/jms/queue/ReservationNotificationQueue,queue/ReservationNotificationQueue],durable=true)

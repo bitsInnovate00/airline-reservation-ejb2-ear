@@ -1,0 +1,15 @@
+### Health-style inventory check via EJB-backed REST
+GET http://localhost:8080/airline-api/api/bookings/availability?flightNumber=AI101&travelDate=2026-03-30
+Accept: application/json
+
+### Create reservation via Booking EJB REST facade
+POST http://localhost:8080/airline-api/api/bookings
+Content-Type: application/json
+Accept: application/json
+
+{
+  "customerName": "John Doe",
+  "flightNumber": "AI101",
+  "travelDate": "2026-03-30",
+  "requestedSeats": 2
+}

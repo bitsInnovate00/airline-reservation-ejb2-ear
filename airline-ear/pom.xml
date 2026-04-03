@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.airline.reservation</groupId>
+        <artifactId>airline-reservation-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>airline-ear</artifactId>
+    <packaging>ear</packaging>
+    <name>Airline Reservation EAR</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.airline.reservation</groupId>
+            <artifactId>airline-common</artifactId>
+            <version>${project.version}</version>
+            <type>jar</type>
+        </dependency>
+        <dependency>
+            <groupId>com.airline.reservation</groupId>
+            <artifactId>inventory-ejb</artifactId>
+            <version>${project.version}</version>
+            <type>ejb</type>
+        </dependency>
+        <dependency>
+            <groupId>com.airline.reservation</groupId>
+            <artifactId>booking-ejb</artifactId>
+            <version>${project.version}</version>
+            <type>ejb</type>
+        </dependency>
+        <dependency>
+            <groupId>com.airline.reservation</groupId>
+            <artifactId>notification-mdb</artifactId>
+            <version>${project.version}</version>
+            <type>ejb</type>
+        </dependency>
+        <dependency>
+            <groupId>com.airline.reservation</groupId>
+            <artifactId>airline-rest-api</artifactId>
+            <version>${project.version}</version>
+            <type>war</type>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>airline-ear-${project.version}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-ear-plugin</artifactId>
+                <version>3.3.0</version>
+                <configuration>
+                    <defaultLibBundleDir>lib</defaultLibBundleDir>
+                    <generateApplicationXml>false</generateApplicationXml>
+                    <outputFileNameMapping>@{artifactId}@-@{version}@.@{extension}@</outputFileNameMapping>
+                    <modules>
+                        <ejbModule>
+                            <groupId>com.airline.reservation</groupId>
+                            <artifactId>inventory-ejb</artifactId>
+                        </ejbModule>
+                        <ejbModule>
+                            <groupId>com.airline.reservation</groupId>
+                            <artifactId>booking-ejb</artifactId>
+                        </ejbModule>
+                        <ejbModule>
+                            <groupId>com.airline.reservation</groupId>
+                            <artifactId>notification-mdb</artifactId>
+                        </ejbModule>
+                        <webModule>
+                            <groupId>com.airline.reservation</groupId>
+                            <artifactId>airline-rest-api</artifactId>
+                            <contextRoot>airline-api</contextRoot>
+                        </webModule>
+                        <jarModule>
+                            <groupId>com.airline.reservation</groupId>
+                            <artifactId>airline-common</artifactId>
+                            <bundleDir>lib</bundleDir>
+                        </jarModule>
+                    </modules>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
